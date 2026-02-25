@@ -135,8 +135,12 @@
       <excludeFolder url="file://$MODULE_DIR$/AdminLTE/vendor/voku/portable-ascii" />
       <excludeFolder url="file://$MODULE_DIR$/AdminLTE/vendor/webmozart/assert" />
       <excludeFolder url="file://$MODULE_DIR$/AdminLTE/vendor/laravel/breeze" />
+      <excludeFolder url="file://$MODULE_DIR$/AdminLTE/storage/app" />
+      <excludeFolder url="file://$MODULE_DIR$/AdminLTE/storage/framework" />
+      <excludeFolder url="file://$MODULE_DIR$/AdminLTE/vendor/twbs/bootstrap-icons" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
+    <orderEntry type="library" name="ionicons" level="application" />
   </component>
 </module>

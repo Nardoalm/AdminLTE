@@ -26,7 +26,7 @@
   <div class="card-header">
     <h3 class="card-title">Atualizar usuario</h3>
   </div>
-  <form action="{{ route('users.update', $user->id) }}" method="POST">
+  <form action="{{ route('users.update', $user->id) }}" method="POST" enctype="multipart/form-data">
     @csrf
     @method('PUT')
     <div class="card-body">
@@ -44,6 +44,13 @@
       <div class="form-group">
         <label for="user-password">Senha atual</label>
         <input type="password" name="current_password" id="user-password" class="form-control" placeholder="Senha atual">
+      </div>
+      <div class="form-group">
+        <label for="user-avatar">Avatar</label>
+        <div class="mb-2">
+          <img src="{{ $user->avatar_url }}" alt="Avatar atual" class="img-circle elevation-2" style="width: 48px; height: 48px;">
+        </div>
+        <input type="file" name="avatar" class="form-control-file" id="user-avatar" accept="image/*">
       </div>
       @error('current_password')
         <div class="text-danger">{{ $message }}</div>

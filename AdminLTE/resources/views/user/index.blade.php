@@ -7,12 +7,12 @@
   <div class="container-fluid">
     <div class="row mb-2">
       <div class="col-sm-6">
-        <h1 class="m-0">Users CRUD</h1>
+        <h1 class="m-0">Usuários</h1>
       </div>
       <div class="col-sm-6">
         <ol class="breadcrumb float-sm-right">
           <li class="breadcrumb-item"><a href="{{ url('/admin/dashboard') }}">Dashboard</a></li>
-          <li class="breadcrumb-item active">Users CRUD</li>
+          <li class="breadcrumb-item active">Usuários</li>
         </ol>
       </div>
     </div>
@@ -23,32 +23,55 @@
 @section('content')
 <div class="card">
   <div class="card-header">
-    <h3 class="card-title">Area de desenvolvimento</h3>
+    <h3 class="card-title">Área de desenvolvimento</h3>
   </div>
   <div class="card-body">
+      @if($errors->any())
+          <div class="alert alert-danger d-flex align-items-center" role="alert">
+                <div>
+                      @foreach($errors->all() as $error)
+                          {{ $error }}
+                      @endforeach
+                </div>
+              </div>
+      @endif
     <table class="table table-bordered">
       <thead>
         <tr>
-          <th>Nome</th>
-          <th>Email</th>
-          <th colspan="2">Acoes</th>
-        </tr>
-      </thead>
-      <tbody>
-      @foreach($users as $user)
-        <tr>
-          <td>{{ $user->name }}</td>
-          <td>{{ $user->email }}</td>
-          <td>
-            <form action="{{ route('users.destroy', $user->id) }}" method="POST">
-              @csrf
-              @method('DELETE')
-              <button type="submit" class="btn btn-danger">DELETAR</button>
-            </form>
-          </td>
-          <td>
-            <a href="{{ route('users.edit', $user->id) }}" class="btn btn-info">EDITAR</a>
-          </td>
+            <th>Avatar</th>
+              <th>Nome</th>
+              <th>Email</th>
+              <th colspan="4">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+          @foreach($users as $user)
+            <tr>
+                <td>
+                    <div class="image">
+                        <img src="{{ $user->avatar
+                  ? asset('storage/'.$user->avatar)
+                  : asset('storage/avatars/default.png') }}"
+                             class="img-circle elevation-2"
+                             style="width:40px; height:40px; border-radius:50%; object-fit:cover;"
+                             alt="User Image">
+                    </div>
+                </td>
+              <td>{{ $user->name }}</td>
+              <td>{{ $user->email }}</td>
+              <td>
+                <form action="{{ route('users.destroy', $user->id) }}" method="POST">
+                  @csrf
+                  @method('DELETE')
+                  <button type="submit" class="btn btn-danger">DELETAR</button>
+                </form>
+              </td>
+              <td>
+                <a href="{{ route('users.edit', $user->id) }}" class="btn btn-info">EDITAR</a>
+              </td>
+              <td>
+                <a href="{{ route('photos.index', $user->id) }}" class="btn btn-secondary">FOTOS</a>
+              </td>
         </tr>
       @endforeach
       </tbody>

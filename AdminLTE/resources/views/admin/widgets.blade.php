@@ -27,7 +27,7 @@
         <a href="{{ url('/dashboard') }}" class="nav-link">Home</a>
       </li>
       <li class="nav-item d-none d-sm-inline-block">
-        <a href="#" class="nav-link">Contact</a>
+        <a href="#" class="nav-link">Contato</a>
       </li>
     </ul>
 
@@ -187,7 +187,7 @@
       </div>
 
       <!-- Sidebar Menu -->
-      
+
       <nav class="mt-2">
         <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
           <li class="nav-item">

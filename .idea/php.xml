@@ -146,6 +146,7 @@
       <path value="$PROJECT_DIR$/AdminLTE/vendor/almasaeed2010/adminlte" />
       <path value="$PROJECT_DIR$/AdminLTE/vendor/jeroennoten/laravel-adminlte" />
       <path value="$PROJECT_DIR$/AdminLTE/vendor/laravel/breeze" />
+      <path value="$PROJECT_DIR$/AdminLTE/vendor/twbs/bootstrap-icons" />
     </include_path>
   </component>
   <component name="PhpProjectSharedConfiguration" php_language_level="8.2">

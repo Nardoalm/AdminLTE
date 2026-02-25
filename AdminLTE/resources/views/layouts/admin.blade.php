@@ -11,6 +11,7 @@
   @stack('styles')
 </head>
 <body class="@yield('body_class', 'hold-transition sidebar-mini')">
+<x-cursor />
 <div class="wrapper">
   @include('admin.partials.navbar')
   @include('admin.partials.sidebar')

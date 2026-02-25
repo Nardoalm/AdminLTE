@@ -26,8 +26,9 @@
   <div class="card-header">
     <h3 class="card-title">Cadastrar usuario</h3>
   </div>
-  <form action="{{ route('users.store') }}" method="POST">
+  <form action="{{ route('users.store') }}" method="POST" enctype="multipart/form-data">
     @csrf
+    @method('POST')
     <div class="card-body">
       <div class="form-group">
         <label for="user-name">Usuario</label>
@@ -48,6 +49,10 @@
       <div class="form-group">
         <label for="user-password">Senha</label>
         <input type="password" name="password" class="form-control" id="user-password" placeholder="Senha">
+      </div>
+      <div class="form-group">
+        <label for="user-avatar">Avatar</label>
+        <input type="file" name="avatar" class="form-control-file" id="user-avatar" accept="image/*">
       </div>
       @error('email')
         <div class="text-danger">{{ $message }}</div>
